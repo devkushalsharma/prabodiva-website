@@ -1,27 +1,114 @@
-# Frontend
+# PRABODIVA – Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.1.1.
+**Awaken What's Possible.**
 
-## Development server
+PRABODIVA is an AI-powered career platform designed to help users navigate their career journey.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+This repository contains the frontend application built using Angular.
 
-## Code scaffolding
+## Technology Stack
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Angular 17
+- TypeScript
+- HTML5
+- CSS3
+- Bootstrap
+- RxJS
 
-## Build
+## Project Structure
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```text
+frontend/
+├── src/
+│   ├── app/
+│   │   ├── core/
+│   │   ├── features/
+│   │   ├── app.component.ts
+│   │   ├── app.config.ts
+│   │   └── app.routes.ts
+│   ├── assets/
+│   ├── environments/
+│   ├── index.html
+│   ├── main.ts
+│   └── styles.css
+├── angular.json
+├── package.json
+└── tsconfig.json
+```
 
-## Running unit tests
+## Getting Started
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Prerequisites
 
-## Running end-to-end tests
+- Node.js
+- npm
+- Angular CLI
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### Installation
 
-## Further help
+Clone the repository:
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```bash
+git clone https://github.com/devkushalsharma/prabodiva-website.git
+```
+
+Navigate to the frontend directory:
+
+```bash
+cd prabodiva-website
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+### Development Server
+
+Start the Angular development server:
+
+```bash
+ng serve
+```
+
+Open:
+
+```text
+http://localhost:4200/
+```
+
+The application automatically reloads when source files change.
+
+### Production Build
+
+```bash
+ng build
+```
+
+Build artifacts are generated inside the `dist/` directory.
+
+### Unit Tests
+
+```bash
+ng test
+```
+
+## Backend Integration
+
+The frontend communicates with the PRABODIVA ASP.NET Core Web API.
+
+Backend repository:
+
+https://github.com/devkushalsharma/prabodiva-backend
+
+## Repository
+
+Frontend: https://github.com/devkushalsharma/prabodiva-website
+
+## Brand Identity
+
+**PRABODIVA**
+
+*Awaken What's Possible.*
+
