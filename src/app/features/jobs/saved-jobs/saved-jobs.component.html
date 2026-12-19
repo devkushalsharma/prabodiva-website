@@ -1,0 +1,639 @@
+<div class="saved-jobs-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="eyebrow">
+        <i class="bi bi-bookmark-star"></i>
+        CAREER WORKSPACE
+      </div>
+
+      <h1>Saved Jobs</h1>
+
+      <p>
+        Keep interesting opportunities in one place and revisit them
+        whenever you're ready.
+      </p>
+    </div>
+
+    <div class="header-count">
+      <div class="count-icon">
+        <i class="bi bi-bookmark-heart"></i>
+      </div>
+
+      <div>
+        <strong>{{ savedJobs.length }}</strong>
+        <span>Saved opportunities</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div class="alert alert-danger" *ngIf="errorMessage">
+    <i class="bi bi-exclamation-circle-fill"></i>
+
+    <span>{{ errorMessage }}</span>
+
+    <button
+      type="button"
+      class="alert-close"
+      aria-label="Dismiss error"
+      (click)="errorMessage = ''">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <!-- Summary -->
+  <div
+    class="summary-strip"
+    *ngIf="!loading && savedJobs.length > 0">
+
+    <div class="summary-item">
+      <i class="bi bi-bookmark-check"></i>
+      <span>
+        <strong>{{ savedJobs.length }}</strong>
+        bookmarked jobs
+      </span>
+    </div>
+
+    <div class="summary-item">
+      <i class="bi bi-clock-history"></i>
+      <span>Ready for your next career move</span>
+    </div>
+
+    <div class="summary-item">
+      <i class="bi bi-eye"></i>
+      <span>
+        Showing <strong>{{ filteredJobs.length }}</strong>
+        opportunities
+      </span>
+    </div>
+
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="loading">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+
+    <h3>Loading saved jobs</h3>
+    <p>Getting your bookmarked opportunities ready.</p>
+  </div>
+
+  <!-- No Saved Jobs -->
+  <div
+    class="empty-state"
+    *ngIf="!loading && savedJobs.length === 0 && !errorMessage">
+
+    <div class="empty-icon">
+      <i class="bi bi-bookmark-heart"></i>
+    </div>
+
+    <h2>No saved jobs yet</h2>
+
+    <p>
+      When you find an opportunity worth exploring, save it from
+      Discover Jobs. It will appear here for easy access.
+    </p>
+
+    <a routerLink="/discover-jobs" class="discover-button">
+      <i class="bi bi-search"></i>
+      Discover Jobs
+    </a>
+
+  </div>
+
+  <!-- Search and Filters -->
+  <section
+    class="filter-panel"
+    *ngIf="!loading && savedJobs.length > 0">
+
+    <div class="filter-heading">
+      <div>
+        <div class="filter-title">
+          <i class="bi bi-funnel"></i>
+          Find your saved opportunities
+        </div>
+
+        <p>Search and filter your bookmarked jobs.</p>
+      </div>
+
+      <button
+        type="button"
+        class="clear-filters-button"
+        *ngIf="hasActiveFilters"
+        (click)="clearFilters()">
+
+        <i class="bi bi-arrow-counterclockwise"></i>
+        Clear all filters
+      </button>
+    </div>
+
+    <div class="filter-grid">
+
+      <!-- Search -->
+      <div class="filter-field search-field">
+        <label for="savedJobSearch">Search jobs</label>
+
+        <div class="search-input-wrapper">
+          <i class="bi bi-search"></i>
+
+          <input
+            id="savedJobSearch"
+            type="text"
+            class="form-control"
+            placeholder="Search by job title or company..."
+            [(ngModel)]="searchTerm">
+        </div>
+      </div>
+
+      <!-- Work Mode -->
+      <div class="filter-field">
+        <label for="workModeFilter">Work mode</label>
+
+        <select
+          id="workModeFilter"
+          class="form-select"
+          [(ngModel)]="selectedWorkMode">
+
+          <option value="">All work modes</option>
+
+          <option
+            *ngFor="let mode of workModes"
+            [value]="mode">
+            {{ mode }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Employment Type -->
+      <div class="filter-field">
+        <label for="employmentTypeFilter">Employment type</label>
+
+        <select
+          id="employmentTypeFilter"
+          class="form-select"
+          [(ngModel)]="selectedEmploymentType">
+
+          <option value="">All employment types</option>
+
+          <option
+            *ngFor="let type of employmentTypes"
+            [value]="type">
+            {{ type }}
+          </option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="filter-results">
+      <span>
+        Showing
+        <strong>{{ filteredJobs.length }}</strong>
+        of
+        <strong>{{ savedJobs.length }}</strong>
+        saved jobs
+      </span>
+
+      <span *ngIf="hasActiveFilters">
+        <i class="bi bi-filter-circle"></i>
+        Filters applied
+      </span>
+    </div>
+
+  </section>
+
+  <!-- Saved Jobs Cards -->
+  <div
+    class="saved-jobs-list"
+    *ngIf="!loading && filteredJobs.length > 0">
+
+    <article
+      class="saved-job-card"
+      *ngFor="let job of filteredJobs; trackBy: trackByJobId">
+
+      <!-- Card Header -->
+      <div class="job-card-top">
+
+        <div class="company-logo">
+          <img
+            *ngIf="job.companyLogoUrl"
+            [src]="job.companyLogoUrl"
+            [alt]="job.companyName + ' logo'"
+            (error)="$any($event.target).style.display = 'none'">
+
+          <span *ngIf="!job.companyLogoUrl">
+            {{ (job.companyName || 'C').charAt(0).toUpperCase() }}
+          </span>
+        </div>
+
+        <div class="job-heading">
+          <h2>{{ job.title }}</h2>
+
+          <div class="company-name">
+            <span>{{ job.companyName }}</span>
+
+            <button
+              *ngIf="job.companyWebsite"
+              type="button"
+              class="company-link"
+              title="Visit company website"
+              aria-label="Visit company website"
+              (click)="openCompanyWebsite(job.companyWebsite)">
+
+              <i class="bi bi-box-arrow-up-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-badges">
+          <span class="source-badge">
+            {{ job.source || 'Job opportunity' }}
+          </span>
+
+          <span class="saved-indicator">
+            <i class="bi bi-bookmark-check-fill"></i>
+            Saved
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Job Metadata -->
+      <div class="job-meta">
+
+        <span>
+          <i class="bi bi-geo-alt"></i>
+          {{ job.location || 'Location not specified' }}
+        </span>
+
+        <span>
+          <i class="bi bi-briefcase"></i>
+          {{ job.employmentType || 'Employment type not specified' }}
+        </span>
+
+        <span>
+          <i class="bi bi-laptop"></i>
+          {{ job.workMode || 'Work mode not specified' }}
+        </span>
+
+        <span>
+          <i class="bi bi-clock"></i>
+          {{ getExperience(job) }}
+        </span>
+
+      </div>
+
+      <!-- Salary and Posted Date -->
+      <div class="job-highlights">
+
+        <div class="salary-highlight">
+          <i class="bi bi-cash-stack"></i>
+          <div>
+            <span>Salary range</span>
+            <strong>{{ getSalary(job) }}</strong>
+          </div>
+        </div>
+
+        <div class="posted-highlight">
+          <i class="bi bi-calendar3"></i>
+          <div>
+            <span>Posted</span>
+            <strong>{{ getPostedDate(job.postedAt) }}</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Description Preview -->
+      <div class="description-section">
+        <p class="job-description">
+          {{ getDescription(job.description) }}
+        </p>
+      </div>
+
+      <!-- Required Skills -->
+      <div
+        class="skills-section"
+        *ngIf="getSkills(job.requiredSkills).length > 0">
+
+        <div class="skills-heading">
+          <span>Required skills</span>
+          <small *ngIf="getAllSkills(job.requiredSkills).length > 8">
+            +{{ getAllSkills(job.requiredSkills).length - 8 }} more
+          </small>
+        </div>
+
+        <div class="skill-list">
+          <span
+            class="skill-tag"
+            *ngFor="let skill of getSkills(job.requiredSkills)">
+            {{ skill }}
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Card Footer -->
+      <div class="job-card-footer">
+
+        <span class="job-id">
+          <i class="bi bi-bookmark-check"></i>
+          Saved {{ getPostedDate(job.savedAt) }}
+        </span>
+
+        <div class="job-actions">
+
+          <button
+            type="button"
+            class="remove-button"
+            [disabled]="removingJobId === job.jobId"
+            (click)="removeSavedJob(job)">
+
+            <ng-container *ngIf="removingJobId !== job.jobId">
+              <i class="bi bi-bookmark-x"></i>
+              Remove
+            </ng-container>
+
+            <ng-container *ngIf="removingJobId === job.jobId">
+              <span class="spinner-border spinner-border-sm"></span>
+              Removing...
+            </ng-container>
+
+          </button>
+
+          <button
+            type="button"
+            class="details-button"
+            (click)="openDetails(job)">
+
+            <i class="bi bi-eye"></i>
+            View Details
+
+          </button>
+
+          <button
+            type="button"
+            class="apply-button"
+            (click)="openApplication(job)">
+
+            Apply Now
+            <i class="bi bi-arrow-up-right"></i>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  </div>
+
+  <!-- No Search Results -->
+  <div
+    class="empty-state no-results-state"
+    *ngIf="
+      !loading &&
+      savedJobs.length > 0 &&
+      filteredJobs.length === 0">
+
+    <div class="empty-icon">
+      <i class="bi bi-search"></i>
+    </div>
+
+    <h2>No matching jobs found</h2>
+
+    <p>
+      We couldn't find any saved opportunities matching your
+      search or selected filters.
+    </p>
+
+    <button
+      type="button"
+      class="discover-button"
+      (click)="clearFilters()">
+
+      <i class="bi bi-arrow-counterclockwise"></i>
+      Clear filters
+
+    </button>
+
+  </div>
+
+  <!-- Page Footer -->
+  <div
+    class="page-footer"
+    *ngIf="!loading && savedJobs.length > 0">
+
+    <i class="bi bi-shield-check"></i>
+    Your saved opportunities are private to your account.
+
+  </div>
+
+</div>
+
+<!-- Job Details Modal -->
+<div
+  class="job-modal-backdrop"
+  *ngIf="selectedJob as job"
+  (click)="closeDetails()">
+
+  <section
+    class="job-details-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="jobDetailsTitle"
+    (click)="$event.stopPropagation()">
+
+    <!-- Modal Header -->
+    <div class="modal-header">
+
+      <div class="modal-heading">
+        <span class="modal-eyebrow">
+          <i class="bi bi-briefcase"></i>
+          JOB OPPORTUNITY
+        </span>
+
+        <h2 id="jobDetailsTitle">{{ job.title }}</h2>
+
+        <div class="modal-company">
+          <span>{{ job.companyName }}</span>
+
+          <button
+            *ngIf="job.companyWebsite"
+            type="button"
+            class="company-link"
+            title="Visit company website"
+            (click)="openCompanyWebsite(job.companyWebsite)">
+
+            <i class="bi bi-box-arrow-up-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="modal-close"
+        aria-label="Close job details"
+        (click)="closeDetails()">
+
+        <i class="bi bi-x-lg"></i>
+      </button>
+
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+
+      <!-- Job Information -->
+      <div class="modal-info-grid">
+
+        <div class="modal-info-item">
+          <i class="bi bi-geo-alt"></i>
+          <div>
+            <span>Location</span>
+            <strong>{{ job.location || 'Not specified' }}</strong>
+          </div>
+        </div>
+
+        <div class="modal-info-item">
+          <i class="bi bi-briefcase"></i>
+          <div>
+            <span>Employment type</span>
+            <strong>{{ job.employmentType || 'Not specified' }}</strong>
+          </div>
+        </div>
+
+        <div class="modal-info-item">
+          <i class="bi bi-laptop"></i>
+          <div>
+            <span>Work mode</span>
+            <strong>{{ job.workMode || 'Not specified' }}</strong>
+          </div>
+        </div>
+
+        <div class="modal-info-item">
+          <i class="bi bi-clock"></i>
+          <div>
+            <span>Experience</span>
+            <strong>{{ getExperience(job) }}</strong>
+          </div>
+        </div>
+
+        <div class="modal-info-item">
+          <i class="bi bi-cash-stack"></i>
+          <div>
+            <span>Salary range</span>
+            <strong>{{ getSalary(job) }}</strong>
+          </div>
+        </div>
+
+        <div class="modal-info-item">
+          <i class="bi bi-calendar3"></i>
+          <div>
+            <span>Posted date</span>
+            <strong>{{ getPostedDate(job.postedAt) }}</strong>
+          </div>
+        </div>
+
+        <div class="modal-info-item">
+          <i class="bi bi-bookmark-check"></i>
+          <div>
+            <span>Saved date</span>
+            <strong>{{ getPostedDate(job.savedAt) }}</strong>
+          </div>
+        </div>
+
+        <div class="modal-info-item">
+          <i class="bi bi-globe"></i>
+          <div>
+            <span>Job source</span>
+            <strong>{{ job.source || 'Not specified' }}</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Full Description -->
+      <div class="modal-section">
+        <h3>
+          <i class="bi bi-file-text"></i>
+          Job Description
+        </h3>
+
+        <p class="modal-description">
+          {{ getDescription(job.description) }}
+        </p>
+      </div>
+
+      <!-- All Skills -->
+      <div
+        class="modal-section"
+        *ngIf="getAllSkills(job.requiredSkills).length > 0">
+
+        <h3>
+          <i class="bi bi-stars"></i>
+          Required Skills
+        </h3>
+
+        <div class="skill-list modal-skill-list">
+          <span
+            class="skill-tag"
+            *ngFor="let skill of getAllSkills(job.requiredSkills)">
+            {{ skill }}
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Application Deadline -->
+      <div
+        class="deadline-notice"
+        *ngIf="job.applicationDeadline">
+
+        <i class="bi bi-hourglass-split"></i>
+
+        <span>
+          Application deadline:
+          <strong>{{ getPostedDate(job.applicationDeadline) }}</strong>
+        </span>
+
+      </div>
+
+      <!-- Job Reference -->
+      <div class="modal-reference">
+        Job reference #{{ job.jobId }}
+      </div>
+
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+
+      <button
+        type="button"
+        class="modal-secondary-button"
+        (click)="closeDetails()">
+
+        Close
+
+      </button>
+
+      <button
+        type="button"
+        class="modal-apply-button"
+        (click)="openApplication(job)">
+
+        Apply Now
+        <i class="bi bi-arrow-up-right"></i>
+
+      </button>
+
+    </div>
+
+  </section>
+
+</div>

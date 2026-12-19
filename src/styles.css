@@ -1,0 +1,102 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+  --pr-primary: #142B3D;
+  --pr-primary-light: #1D4059;
+  --pr-accent: #3984C6;
+  --pr-accent-hover: #2D70AD;
+  --pr-gold: #C5A46D;
+
+  --pr-background: #F4F6F8;
+  --pr-surface: #FFFFFF;
+  --pr-border: #E7ECF1;
+
+  --pr-text: #182B3A;
+  --pr-text-secondary: #647789;
+  --pr-text-muted: #94A3B2;
+
+  --pr-success: #168568;
+  --pr-warning: #C28A35;
+  --pr-danger: #D45C5C;
+
+  --pr-radius-sm: 8px;
+  --pr-radius-md: 12px;
+  --pr-radius-lg: 16px;
+
+  --pr-shadow-sm: 0 2px 8px rgba(20, 43, 61, 0.04);
+  --pr-shadow-md: 0 8px 24px rgba(20, 43, 61, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--pr-background);
+  color: var(--pr-text);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Manrope', sans-serif;
+  color: var(--pr-text);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  transition: color 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(57, 132, 198, 0.18);
+  color: var(--pr-primary);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(57, 132, 198, 0.35);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--pr-accent);
+  border-color: var(--pr-accent);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--pr-accent-hover);
+  border-color: var(--pr-accent-hover);
+}

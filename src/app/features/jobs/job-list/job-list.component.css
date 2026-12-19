@@ -1,0 +1,152 @@
+
+.job-tracker-page {
+  color: #263248;
+}
+
+.stat-card,
+.applications-card {
+  border: 1px solid #edf0f5;
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(20, 35, 60, 0.08) !important;
+}
+
+.stat-card .card-body {
+  padding: 22px;
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  margin-bottom: 18px;
+}
+
+.applications-card {
+  overflow: hidden;
+}
+
+.applications-card .card-header {
+  border-bottom: 1px solid #edf0f5;
+  padding: 20px 24px;
+}
+
+.table thead th {
+  background: #f8f9fc;
+  color: #778198;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  padding: 15px 12px;
+  white-space: nowrap;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.table tbody td {
+  padding: 17px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid #f0f2f6;
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: #fafbfe;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-saved {
+  color: #315fbd;
+  background: #eaf1ff;
+}
+
+.status-applied {
+  color: #16834d;
+  background: #e5f7ed;
+}
+
+.status-review {
+  color: #087d91;
+  background: #e2f7fa;
+}
+
+.status-interview {
+  color: #a66a08;
+  background: #fff3d8;
+}
+
+.status-rejected {
+  color: #bd3b3b;
+  background: #ffebeb;
+}
+
+.status-offer {
+  color: #6941a5;
+  background: #f0e9ff;
+}
+
+.form-control,
+.form-select {
+  min-height: 44px;
+  border-color: #e1e6ef;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #86a9f5;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+.form-label {
+  font-size: 13px;
+  color: #39465c;
+}
+
+.btn {
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.empty-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 18px;
+  background: #eef3ff;
+  color: #3972db;
+  font-size: 28px;
+}
+
+@media (max-width: 768px) {
+  .applications-card .card-header {
+    padding: 16px;
+  }
+
+  .stat-card .card-body {
+    padding: 17px;
+  }
+}

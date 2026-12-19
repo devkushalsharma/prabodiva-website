@@ -1,0 +1,876 @@
+
+<div class="ats-page">
+
+  <!-- Page Header -->
+  <section class="ats-hero">
+
+    <div class="ats-hero-content">
+      <div class="ats-eyebrow">
+        <i class="bi bi-stars"></i>
+        INTELLIGENT RESUME ASSESSMENT
+      </div>
+
+      <h2>ATS Resume Analysis</h2>
+
+      <p>
+        Understand your resume's compatibility, identify skill gaps
+        and discover ways to strengthen your next application.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="analyze-primary-btn"
+      (click)="analyzeResume()"
+      [disabled]="!selectedResumeId || analyzing || loadingResumes">
+
+      <ng-container *ngIf="!analyzing">
+        <i class="bi bi-stars"></i>
+        Analyze Resume
+      </ng-container>
+
+      <ng-container *ngIf="analyzing">
+        <span class="spinner-border spinner-border-sm"></span>
+        Analyzing...
+      </ng-container>
+
+    </button>
+
+  </section>
+
+  <!-- Alerts -->
+  <div
+    class="ats-alert ats-alert-error"
+    *ngIf="errorMessage">
+
+    <i class="bi bi-exclamation-circle-fill"></i>
+
+    <div>
+      <strong>Something went wrong</strong>
+      <p>{{ errorMessage }}</p>
+    </div>
+
+    <button
+      type="button"
+      class="alert-close"
+      aria-label="Dismiss error"
+      (click)="errorMessage = ''">
+      <i class="bi bi-x"></i>
+    </button>
+
+  </div>
+
+  <div
+    class="ats-alert ats-alert-success"
+    *ngIf="successMessage">
+
+    <i class="bi bi-check-circle-fill"></i>
+
+    <div>
+      <strong>Success</strong>
+      <p>{{ successMessage }}</p>
+    </div>
+
+    <button
+      type="button"
+      class="alert-close"
+      aria-label="Dismiss success"
+      (click)="successMessage = ''">
+      <i class="bi bi-x"></i>
+    </button>
+
+  </div>
+
+  <!-- Resume Selection -->
+  <section class="workspace-card resume-selector-card">
+
+    <div class="section-title">
+      <div class="section-icon">
+        <i class="bi bi-file-earmark-person"></i>
+      </div>
+
+      <div>
+        <h5>Select Resume</h5>
+        <p>Choose the tailored resume you want to evaluate.</p>
+      </div>
+    </div>
+
+    <div class="resume-selector-content">
+
+      <div class="resume-select-wrapper">
+
+       <label for="resumeSelect">Tailored Resume</label>
+
+<select
+  id="resumeSelect"
+  class="form-select resume-select"
+  [value]="selectedResumeId ?? ''"
+  (change)="onResumeChange($event)"
+  [disabled]="loadingResumes || resumes.length === 0">
+
+  <option value="">Select a tailored resume</option>
+
+  <option *ngFor="let resume of resumes" [value]="resume.id">
+    {{ resume.targetJobTitle }} — Resume #{{ resume.id }}
+    {{ resume.isApproved ? '(Approved)' : '' }}
+  </option>
+
+</select>
+
+        <div
+          class="resume-status approved"
+          *ngIf="selectedResumeIsApproved">
+
+          <i class="bi bi-shield-check"></i>
+          This resume is approved. Keyword editing is disabled.
+
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="analyze-secondary-btn"
+        (click)="analyzeResume()"
+        [disabled]="!selectedResumeId || analyzing || loadingResumes">
+
+        <i class="bi bi-arrow-repeat"></i>
+        Run Analysis
+      </button>
+
+    </div>
+
+    <div class="inline-loading" *ngIf="loadingResumes">
+      <span class="spinner-border spinner-border-sm"></span>
+      Loading tailored resumes...
+    </div>
+
+    <div
+      class="empty-notice"
+      *ngIf="!loadingResumes && resumes.length === 0 && !errorMessage">
+
+      <i class="bi bi-info-circle"></i>
+      No tailored resumes found. Generate a tailored resume first.
+    </div>
+
+  </section>
+
+  <!-- Empty State -->
+  <section
+    class="workspace-card empty-analysis"
+    *ngIf="!analysis && !analyzing && resumes.length > 0">
+
+    <div class="empty-analysis-icon">
+      <i class="bi bi-graph-up-arrow"></i>
+    </div>
+
+    <span class="ats-eyebrow">READY WHEN YOU ARE</span>
+
+    <h3>Discover Your Resume's Potential</h3>
+
+    <p>
+      Get an AI-powered assessment of your resume, including its
+      compatibility score, keyword coverage, strengths and areas
+      that need improvement.
+    </p>
+
+    <button
+      type="button"
+      class="analyze-primary-btn"
+      (click)="analyzeResume()"
+      [disabled]="!selectedResumeId || analyzing">
+
+      <i class="bi bi-stars"></i>
+      Start ATS Analysis
+      <i class="bi bi-arrow-right"></i>
+
+    </button>
+
+  </section>
+
+  <!-- Loading State -->
+  <section class="workspace-card analysis-loading" *ngIf="analyzing">
+
+    <div class="loading-animation">
+      <div class="loading-ring">
+        <i class="bi bi-stars"></i>
+      </div>
+    </div>
+
+    <h4>Analyzing Your Resume</h4>
+
+    <p>
+      Gemini AI is evaluating your resume against the target job requirements.
+    </p>
+
+    <div class="loading-progress">
+      <span></span>
+    </div>
+
+    <small>Please wait while your analysis is being generated.</small>
+
+  </section>
+
+  <!-- Analysis Results -->
+  <div *ngIf="analysis && !analyzing">
+
+    <!-- Results Header -->
+    <div class="results-heading">
+      <div>
+        <span class="ats-eyebrow">YOUR ANALYSIS RESULTS</span>
+        <h4>Resume Performance</h4>
+        <p>
+          Review your resume's current compatibility and improvement areas.
+        </p>
+      </div>
+
+      <div class="analysis-complete">
+        <i class="bi bi-check-circle-fill"></i>
+        Analysis completed
+      </div>
+    </div>
+
+    <!-- Overall Score -->
+    <section class="workspace-card overall-score-card">
+
+      <div class="score-card-heading">
+        <div>
+          <span class="section-kicker">OVERALL PERFORMANCE</span>
+          <h5>ATS Compatibility Score</h5>
+        </div>
+
+        <span
+          class="score-status"
+          [ngClass]="{
+            'status-strong': analysis.overallScore >= 80,
+            'status-moderate': analysis.overallScore >= 60 && analysis.overallScore < 80,
+            'status-low': analysis.overallScore < 60
+          }">
+
+          <i class="bi bi-circle-fill"></i>
+          {{ overallScoreLabel }}
+
+        </span>
+      </div>
+
+      <div class="score-content">
+
+        <div class="score-visual">
+
+          <div
+            class="score-circle"
+            [ngClass]="{
+              'score-strong': analysis.overallScore >= 80,
+              'score-moderate': analysis.overallScore >= 60 && analysis.overallScore < 80,
+              'score-low': analysis.overallScore < 60
+            }"
+            [style.--score]="analysis.overallScore">
+
+            <div class="score-circle-inner">
+              <strong>{{ analysis.overallScore }}</strong>
+              <span>OUT OF 100</span>
+            </div>
+
+          </div>
+
+          <span class="score-caption">Resume Match Score</span>
+
+        </div>
+
+        <div class="score-details">
+
+          <div class="score-detail-heading">
+            <div>
+              <strong>Job Compatibility</strong>
+              <span>Overall resume assessment</span>
+            </div>
+
+            <strong class="score-percentage">
+              {{ analysis.overallScore }}%
+            </strong>
+          </div>
+
+          <div class="score-track">
+            <div
+              class="score-track-fill"
+              [ngClass]="{
+                'fill-strong': analysis.overallScore >= 80,
+                'fill-moderate': analysis.overallScore >= 60 && analysis.overallScore < 80,
+                'fill-low': analysis.overallScore < 60
+              }"
+              [style.width.%]="analysis.overallScore">
+            </div>
+          </div>
+
+          <div class="score-explanation">
+            <div class="explanation-icon">
+              <i class="bi bi-lightbulb"></i>
+            </div>
+
+            <p>{{ analysis.scoreExplanation }}</p>
+          </div>
+
+          <div class="score-disclaimer">
+            <i class="bi bi-info-circle"></i>
+            This is an AI-generated compatibility estimate, not a guarantee
+            of passing an employer's ATS or receiving an interview.
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Category Scores -->
+    <section class="workspace-card">
+
+      <div class="section-header">
+        <div class="section-title">
+          <div class="section-icon blue-icon">
+            <i class="bi bi-bar-chart-line"></i>
+          </div>
+
+          <div>
+            <h5>Category-wise Breakdown</h5>
+            <p>Understand how your resume performs across different areas.</p>
+          </div>
+        </div>
+
+        <span class="count-label">
+          {{ analysis.categoryScores.length }} categories
+        </span>
+      </div>
+
+      <div
+        class="category-list"
+        *ngIf="analysis.categoryScores.length > 0">
+
+        <div
+          class="category-item"
+          *ngFor="let category of analysis.categoryScores">
+
+          <div class="category-top">
+
+            <strong>{{ category.category }}</strong>
+
+            <span
+              [ngClass]="{
+                'category-good': category.score >= 80,
+                'category-average': category.score >= 60 && category.score < 80,
+                'category-poor': category.score < 60
+              }">
+
+              {{ category.score }}%
+
+            </span>
+
+          </div>
+
+          <div class="category-track">
+            <div
+              class="category-fill"
+              [ngClass]="{
+                'fill-strong': category.score >= 80,
+                'fill-moderate': category.score >= 60 && category.score < 80,
+                'fill-low': category.score < 60
+              }"
+              [style.width.%]="category.score">
+            </div>
+          </div>
+
+          <p>{{ category.explanation }}</p>
+
+        </div>
+
+      </div>
+
+      <div
+        class="empty-inline"
+        *ngIf="analysis.categoryScores.length === 0">
+
+        No category scores are available for this analysis.
+
+      </div>
+
+    </section>
+
+    <!-- Keyword Analysis -->
+    <div class="section-header keyword-section-heading">
+      <div>
+        <span class="ats-eyebrow">SKILL & KEYWORD COVERAGE</span>
+        <h4>Keyword Analysis</h4>
+        <p>Compare the keywords identified in your resume analysis.</p>
+      </div>
+    </div>
+
+    <div class="keyword-grid">
+
+      <!-- Matched Keywords -->
+      <section class="workspace-card keyword-card matched-card">
+
+        <div class="keyword-card-heading">
+          <div class="keyword-heading-icon matched-icon">
+            <i class="bi bi-check-lg"></i>
+          </div>
+
+          <div>
+            <h5>Matched Keywords</h5>
+            <p>Keywords identified in your resume.</p>
+          </div>
+
+          <span class="keyword-count matched-count">
+            {{ analysis.matchedKeywords.length }}
+          </span>
+        </div>
+
+        <div
+          class="keyword-tags"
+          *ngIf="analysis.matchedKeywords.length > 0">
+
+          <span
+            class="keyword-tag matched-tag"
+            *ngFor="let keyword of analysis.matchedKeywords">
+
+            <i class="bi bi-check-circle-fill"></i>
+            {{ keyword }}
+
+          </span>
+
+        </div>
+
+        <div
+          class="empty-inline"
+          *ngIf="analysis.matchedKeywords.length === 0">
+
+          No matched keywords were identified.
+
+        </div>
+
+      </section>
+
+      <!-- Missing Keywords -->
+      <section class="workspace-card keyword-card missing-card">
+
+        <div class="keyword-card-heading">
+
+          <div class="keyword-heading-icon missing-icon">
+            <i class="bi bi-exclamation-lg"></i>
+          </div>
+
+          <div>
+            <h5>Missing Keywords</h5>
+            <p>Potential gaps identified during analysis.</p>
+          </div>
+
+          <span class="keyword-count missing-count">
+            {{ analysis.missingKeywords.length }}
+          </span>
+
+        </div>
+
+        <div class="keyword-guidance">
+          Select only keywords that genuinely represent your skills,
+          knowledge or experience.
+        </div>
+
+        <div
+          class="keyword-selection-list"
+          *ngIf="analysis.missingKeywords.length > 0">
+
+          <label
+            class="keyword-option"
+            *ngFor="let keyword of analysis.missingKeywords">
+
+            <input
+              type="checkbox"
+              class="form-check-input"
+              [checked]="isKeywordSelected(keyword)"
+              [disabled]="selectedResumeIsApproved || savingKeywords"
+              (change)="toggleKeyword(keyword, $any($event.target).checked)">
+
+            <span>{{ keyword }}</span>
+
+            <i
+              class="bi bi-check-circle-fill selected-indicator"
+              *ngIf="isKeywordSelected(keyword)">
+            </i>
+
+          </label>
+
+        </div>
+
+        <div
+          class="empty-inline"
+          *ngIf="analysis.missingKeywords.length === 0">
+
+          <i class="bi bi-check-circle"></i>
+          No missing keywords were identified.
+
+        </div>
+
+        <!-- Keyword Actions -->
+        <div
+          class="keyword-action-area"
+          *ngIf="analysis.missingKeywords.length > 0">
+
+          <div class="selected-summary">
+            <span>Selected keywords</span>
+
+            <strong>
+              {{ selectedMissingKeywords.length }}
+            </strong>
+          </div>
+
+          <div class="form-check confirmation-check">
+
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="confirmKeywordAccuracy"
+              [(ngModel)]="confirmedAccurate"
+              [disabled]="selectedResumeIsApproved || savingKeywords">
+
+            <label
+              class="form-check-label"
+              for="confirmKeywordAccuracy">
+
+              I confirm that these keywords accurately represent
+              my actual skills, knowledge or experience.
+
+            </label>
+
+          </div>
+
+          <div
+            class="approved-warning"
+            *ngIf="selectedResumeIsApproved">
+
+            <i class="bi bi-lock-fill"></i>
+            Approved resumes cannot be edited.
+
+          </div>
+
+          <button
+            type="button"
+            class="save-keywords-btn"
+            (click)="saveSelectedKeywords()"
+            [disabled]="
+              selectedMissingKeywords.length === 0 ||
+              !confirmedAccurate ||
+              savingKeywords ||
+              selectedResumeIsApproved">
+
+            <ng-container *ngIf="!savingKeywords">
+              <i class="bi bi-plus-circle"></i>
+              Add Selected Keywords
+            </ng-container>
+
+            <ng-container *ngIf="savingKeywords">
+              <span class="spinner-border spinner-border-sm"></span>
+              Saving Keywords...
+            </ng-container>
+
+          </button>
+
+          <small>
+            Selected terms will be saved in the resume's ATS Keywords section.
+            Your resume will then be analyzed again.
+          </small>
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- Strengths and Weaknesses -->
+    <div class="insights-grid">
+
+      <section class="workspace-card insight-card">
+
+        <div class="section-title">
+          <div class="section-icon green-icon">
+            <i class="bi bi-award"></i>
+          </div>
+
+          <div>
+            <h5>Your Strengths</h5>
+            <p>What your resume is doing well.</p>
+          </div>
+        </div>
+
+        <ul
+          class="insight-list strengths-list"
+          *ngIf="analysis.strengths.length > 0">
+
+          <li *ngFor="let strength of analysis.strengths">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>{{ strength }}</span>
+          </li>
+
+        </ul>
+
+        <div
+          class="empty-inline"
+          *ngIf="analysis.strengths.length === 0">
+
+          No strengths are available.
+
+        </div>
+
+      </section>
+
+      <section class="workspace-card insight-card">
+
+        <div class="section-title">
+          <div class="section-icon red-icon">
+            <i class="bi bi-graph-down-arrow"></i>
+          </div>
+
+          <div>
+            <h5>Areas to Improve</h5>
+            <p>Opportunities to strengthen your resume.</p>
+          </div>
+        </div>
+
+        <ul
+          class="insight-list weaknesses-list"
+          *ngIf="analysis.weaknesses.length > 0">
+
+          <li *ngFor="let weakness of analysis.weaknesses">
+            <i class="bi bi-exclamation-circle-fill"></i>
+            <span>{{ weakness }}</span>
+          </li>
+
+        </ul>
+
+        <div
+          class="empty-inline"
+          *ngIf="analysis.weaknesses.length === 0">
+
+          No weaknesses are available.
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- AI Suggestions -->
+    <section class="workspace-card suggestions-card">
+
+      <div class="section-header">
+
+        <div class="section-title">
+          <div class="section-icon gold-icon">
+            <i class="bi bi-stars"></i>
+          </div>
+
+          <div>
+            <h5>AI Improvement Suggestions</h5>
+            <p>Practical recommendations to strengthen your resume.</p>
+          </div>
+        </div>
+
+        <span class="ai-label">
+          <i class="bi bi-stars"></i>
+          AI INSIGHTS
+        </span>
+
+      </div>
+
+      <div
+        class="suggestion-list"
+        *ngIf="analysis.improvementSuggestions.length > 0">
+
+        <div
+          class="suggestion-item"
+          *ngFor="let suggestion of analysis.improvementSuggestions; let i = index">
+
+          <div class="suggestion-number">
+            {{ (i + 1).toString().padStart(2, '0') }}
+          </div>
+
+          <p>{{ suggestion }}</p>
+
+        </div>
+
+      </div>
+
+      <div
+        class="empty-inline"
+        *ngIf="analysis.improvementSuggestions.length === 0">
+
+        No improvement suggestions are available.
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- Analysis History -->
+  <section class="workspace-card history-card" *ngIf="selectedResumeId">
+
+    <div class="section-header">
+
+      <div class="section-title">
+        <div class="section-icon blue-icon">
+          <i class="bi bi-clock-history"></i>
+        </div>
+
+        <div>
+          <h5>Analysis History</h5>
+          <p>Review previous ATS analysis results for this resume.</p>
+        </div>
+      </div>
+
+      <span class="count-label">
+        {{ analysisHistory.length }} records
+      </span>
+
+    </div>
+
+    <div class="history-loading" *ngIf="loadingHistory">
+      <span class="spinner-border spinner-border-sm"></span>
+      Loading analysis history...
+    </div>
+
+    <div
+      class="history-table-wrapper"
+      *ngIf="!loadingHistory && analysisHistory.length > 0">
+
+      <table class="history-table">
+
+        <thead>
+          <tr>
+            <th>Analysis Date</th>
+            <th>ATS Score</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let history of analysisHistory">
+
+            <td>
+              <div class="history-date">
+                <i class="bi bi-calendar3"></i>
+                {{ history.createdAt | date:'medium' }}
+              </div>
+            </td>
+
+            <td>
+              <strong class="history-score">
+                {{ history.overallScore }}%
+              </strong>
+            </td>
+
+            <td>
+
+              <span
+                class="score-status"
+                [ngClass]="{
+                  'status-strong': history.overallScore >= 80,
+                  'status-moderate': history.overallScore >= 60 && history.overallScore < 80,
+                  'status-low': history.overallScore < 60
+                }">
+
+                {{
+                  history.overallScore >= 80
+                    ? 'Strong Match'
+                    : history.overallScore >= 60
+                      ? 'Moderate Match'
+                      : 'Needs Improvement'
+                }}
+
+              </span>
+
+            </td>
+
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div
+      class="history-empty"
+      *ngIf="!loadingHistory && analysisHistory.length === 0">
+
+      <i class="bi bi-clock-history"></i>
+      <strong>No previous analysis found</strong>
+      <span>Run your first analysis to start building your history.</span>
+
+    </div>
+
+  </section>
+
+  <!-- Feature Preview -->
+  <section class="features-section" *ngIf="!analysis">
+
+    <div class="features-heading">
+      <span class="ats-eyebrow">CAREER INTELLIGENCE</span>
+      <h4>What You'll Discover</h4>
+      <p>Insights designed to help you prepare a stronger application.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="bi bi-speedometer2"></i>
+        </div>
+
+        <h6>ATS Compatibility</h6>
+
+        <p>
+          Understand your resume's estimated compatibility with
+          the target job.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="bi bi-key"></i>
+        </div>
+
+        <h6>Keyword Coverage</h6>
+
+        <p>
+          Identify matched and missing keywords to uncover
+          potential skill gaps.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="bi bi-lightbulb"></i>
+        </div>
+
+        <h6>AI Recommendations</h6>
+
+        <p>
+          Get practical recommendations to improve your
+          resume content and presentation.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Disclaimer -->
+  <div class="ats-disclaimer">
+    <i class="bi bi-shield-check"></i>
+
+    <p>
+      PRABODIVA provides AI-generated resume insights to support
+      your job search. ATS scores are estimates and do not guarantee
+      selection, interviews or employment.
+    </p>
+  </div>
+
+</div>

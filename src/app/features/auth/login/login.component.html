@@ -1,0 +1,138 @@
+<div class="login-page">
+
+  <div class="login-brand">
+    <div class="brand-icon">
+      <i class="bi bi-brightness-high-fill"></i>
+    </div>
+
+    <div class="brand-content">
+      <span class="brand-name">PRABODIVA</span>
+      <span class="brand-tagline">Awaken What's Possible.</span>
+    </div>
+  </div>
+
+  <div class="login-container">
+
+    <div class="login-heading">
+
+      <div class="welcome-icon">
+        <i class="bi bi-stars"></i>
+      </div>
+
+      <span class="section-label">WELCOME BACK</span>
+
+      <h2>Welcome back!</h2>
+
+      <p>
+        Sign in to continue building your career with PRABODIVA.
+      </p>
+
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+
+      <div class="mb-4">
+
+        <label for="email" class="form-label">
+          Email Address
+        </label>
+
+        <div class="input-wrapper">
+          <i class="bi bi-envelope"></i>
+
+          <input
+            id="email"
+            type="email"
+            class="form-control"
+            formControlName="email"
+            placeholder="you@example.com"
+            autocomplete="email">
+
+        </div>
+
+        <small
+          class="field-error"
+          *ngIf="
+            loginForm.get('email')?.touched &&
+            loginForm.get('email')?.invalid
+          ">
+
+          Please enter a valid email address.
+
+        </small>
+
+      </div>
+
+      <div class="mb-4">
+
+        <label for="password" class="form-label">
+          Password
+        </label>
+
+        <div class="input-wrapper">
+          <i class="bi bi-lock"></i>
+
+          <input
+            id="password"
+            type="password"
+            class="form-control"
+            formControlName="password"
+            placeholder="Enter your password"
+            autocomplete="current-password">
+
+        </div>
+
+        <small
+          class="field-error"
+          *ngIf="
+            loginForm.get('password')?.touched &&
+            loginForm.get('password')?.invalid
+          ">
+
+          Password is required.
+
+        </small>
+
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary w-100 login-btn"
+        [disabled]="loading">
+
+        <ng-container *ngIf="!loading">
+          <span>Sign In</span>
+          <i class="bi bi-arrow-right"></i>
+        </ng-container>
+
+        <ng-container *ngIf="loading">
+          <span
+            class="spinner-border spinner-border-sm me-2"
+            role="status">
+          </span>
+
+          Signing in...
+        </ng-container>
+
+      </button>
+
+    </form>
+
+    <div class="register-link">
+
+      Don't have an account?
+
+      <a routerLink="/register">
+        Create an account
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="login-footer">
+    <span>© {{ currentYear }} PRABODIVA. All rights reserved.</span>
+    <span>Awaken What's Possible.</span>
+  </div>
+
+</div>

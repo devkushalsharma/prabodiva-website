@@ -1,0 +1,257 @@
+
+<div class="dashboard-page">
+
+  <!-- Welcome -->
+  <section class="welcome-section">
+
+    <div class="welcome-content">
+      <span class="section-label">
+        <i class="bi bi-stars"></i>
+        YOUR CAREER OVERVIEW
+      </span>
+
+      <h1>Welcome back!</h1>
+
+      <p>
+        Every step forward brings you closer to what's possible.
+        Here's your career progress at a glance.
+      </p>
+    </div>
+
+    <a routerLink="/jobs" class="primary-action">
+      <i class="bi bi-plus-lg"></i>
+      Track a new job
+    </a>
+
+  </section>
+
+  <!-- Statistics -->
+  <section class="stats-grid">
+
+    <div class="stat-card" *ngFor="let stat of stats">
+
+      <div class="stat-header">
+        <span class="stat-title">{{ stat.title }}</span>
+
+        <div class="stat-icon" [ngClass]="stat.color">
+          <ng-container [ngSwitch]="stat.color">
+            <i *ngSwitchCase="'purple'" class="bi bi-file-earmark-person"></i>
+            <i *ngSwitchCase="'blue'" class="bi bi-briefcase"></i>
+            <i *ngSwitchCase="'green'" class="bi bi-send"></i>
+            <i *ngSwitchCase="'orange'" class="bi bi-stars"></i>
+          </ng-container>
+        </div>
+      </div>
+
+      <div class="stat-value">{{ stat.value }}</div>
+
+      <div class="stat-footer">
+        <span>{{ stat.change }}</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Main Content -->
+  <section class="dashboard-grid">
+
+    <!-- Recent Applications -->
+    <div class="content-card applications-card">
+
+      <div class="card-heading">
+
+        <div>
+          <span class="card-eyebrow">APPLICATION ACTIVITY</span>
+          <h2>Recent Applications</h2>
+          <p>Your latest career opportunities and their progress.</p>
+        </div>
+
+        <a routerLink="/jobs" class="view-all-link">
+          View all
+          <i class="bi bi-arrow-right"></i>
+        </a>
+
+      </div>
+
+      <div class="table-responsive">
+
+        <table class="applications-table">
+
+          <thead>
+            <tr>
+              <th>COMPANY & POSITION</th>
+              <th>APPLIED DATE</th>
+              <th>STATUS</th>
+              <th>ATS SCORE</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let job of recentApplications">
+
+              <td>
+                <div class="company-cell">
+                  <div class="company-avatar">
+                    {{ job.company.charAt(0) }}
+                  </div>
+
+                  <div>
+                    <strong>{{ job.company }}</strong>
+                    <span>{{ job.role }}</span>
+                  </div>
+                </div>
+              </td>
+
+              <td class="date-cell">{{ job.date }}</td>
+
+              <td>
+                <span
+                  class="status-badge"
+                  [ngClass]="{
+                    'interview': job.status === 'Interview',
+                    'applied': job.status === 'Applied',
+                    'review': job.status === 'Under Review'
+                  }">
+
+                  <span class="status-dot"></span>
+                  {{ job.status }}
+
+                </span>
+              </td>
+
+              <td>
+                <div class="score-cell">
+                  <strong>{{ job.score }}%</strong>
+                  <div class="score-track">
+                    <span [style.width.%]="job.score"></span>
+                  </div>
+                </div>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="recentApplications.length === 0">
+              <td colspan="4" class="empty-state">
+                <i class="bi bi-briefcase"></i>
+                <strong>No applications yet</strong>
+                <span>Start tracking your career opportunities.</span>
+                <a routerLink="/jobs">Track your first job</a>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div class="applications-footer">
+        <i class="bi bi-info-circle"></i>
+        Keep your application statuses updated to track your progress.
+      </div>
+
+    </div>
+
+    <!-- Right Column -->
+    <div class="right-column">
+
+      <!-- Quick Actions -->
+      <div class="content-card quick-actions-card">
+
+        <div class="card-heading">
+          <div>
+            <span class="card-eyebrow">GET STARTED</span>
+            <h2>Quick Actions</h2>
+            <p>Everything you need in one place.</p>
+          </div>
+        </div>
+
+        <a routerLink="/resumes" class="action-item">
+
+          <div class="action-icon purple">
+            <i class="bi bi-file-earmark-person"></i>
+          </div>
+
+          <div class="action-content">
+            <strong>Resume Studio</strong>
+            <span>Manage your professional profiles</span>
+          </div>
+
+          <i class="bi bi-chevron-right action-arrow"></i>
+
+        </a>
+
+        <a routerLink="/jobs" class="action-item">
+
+          <div class="action-icon blue">
+            <i class="bi bi-briefcase"></i>
+          </div>
+
+          <div class="action-content">
+            <strong>Discover & Track Jobs</strong>
+            <span>Manage your opportunities</span>
+          </div>
+
+          <i class="bi bi-chevron-right action-arrow"></i>
+
+        </a>
+
+        <a routerLink="/ats-analysis" class="action-item">
+
+          <div class="action-icon green">
+            <i class="bi bi-stars"></i>
+          </div>
+
+          <div class="action-content">
+            <strong>AI Resume Analysis</strong>
+            <span>Evaluate your resume</span>
+          </div>
+
+          <i class="bi bi-chevron-right action-arrow"></i>
+
+        </a>
+
+      </div>
+
+      <!-- AI Insight -->
+      <div class="ai-insight-card">
+
+        <div class="insight-top">
+          <div class="insight-icon">
+            <i class="bi bi-stars"></i>
+          </div>
+
+          <span>PRABODIVA INSIGHT</span>
+        </div>
+
+        <h3>Make every application count.</h3>
+
+        <p>
+          Tailor your resume to each job description. Highlight relevant
+          skills and experience to make your application more targeted.
+        </p>
+
+        <a routerLink="/ats-analysis">
+          Explore resume analysis
+          <i class="bi bi-arrow-up-right"></i>
+        </a>
+
+        <div class="insight-decoration">
+          <i class="bi bi-brightness-high"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="dashboard-footer">
+    <span>PRABODIVA</span>
+    <span>Awaken What's Possible.</span>
+  </footer>
+
+</div>

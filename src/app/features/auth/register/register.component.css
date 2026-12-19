@@ -1,0 +1,251 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.register-page {
+  min-height: 100vh;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(57, 132, 198, 0.08),
+      transparent 35%
+    ),
+    var(--pr-background);
+}
+
+/* Brand */
+
+.register-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 27px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pr-gold);
+  font-size: 22px;
+  border: 1px solid rgba(197, 164, 109, 0.35);
+  border-radius: 12px;
+  background: var(--pr-primary);
+}
+
+.brand-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  color: var(--pr-primary);
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.brand-tagline {
+  margin-top: 2px;
+  color: var(--pr-text-secondary);
+  font-size: 10px;
+}
+
+/* Card */
+
+.register-container {
+  width: 100%;
+  max-width: 460px;
+  padding: 35px 40px;
+  background: var(--pr-surface);
+  border: 1px solid var(--pr-border);
+  border-radius: 18px;
+  box-shadow: var(--pr-shadow-md);
+}
+
+/* Heading */
+
+.register-heading {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.welcome-icon {
+  width: 49px;
+  height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  color: var(--pr-gold);
+  font-size: 22px;
+  border: 1px solid rgba(197, 164, 109, 0.3);
+  border-radius: 14px;
+  background: rgba(197, 164, 109, 0.1);
+}
+
+.section-label {
+  color: var(--pr-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.register-heading h2 {
+  margin: 7px 0;
+  color: var(--pr-primary);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.register-heading p {
+  margin: 0;
+  color: var(--pr-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Form */
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--pr-text);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper > i {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  z-index: 2;
+  color: var(--pr-text-muted);
+  font-size: 14px;
+  transform: translateY(-50%);
+}
+
+.form-control {
+  min-height: 43px;
+  padding: 10px 12px 10px 40px;
+  color: var(--pr-text);
+  font-size: 12px;
+  border: 1px solid var(--pr-border);
+  border-radius: 8px;
+}
+
+.form-control::placeholder {
+  color: #A5B0BA;
+}
+
+.form-control:focus {
+  border-color: var(--pr-accent);
+  box-shadow: 0 0 0 3px rgba(57, 132, 198, 0.12);
+}
+
+.field-error {
+  display: block;
+  margin-top: 5px;
+  color: var(--pr-danger);
+  font-size: 10px;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 5px;
+  color: var(--pr-text-muted);
+  font-size: 10px;
+}
+
+/* Button */
+
+.register-btn {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  border-radius: 9px;
+  background: var(--pr-accent);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.register-btn:hover:not(:disabled) {
+  background: var(--pr-accent-hover);
+  transform: translateY(-1px);
+}
+
+.register-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Login Link */
+
+.login-link {
+  margin-top: 23px;
+  color: var(--pr-text-secondary);
+  font-size: 11px;
+  text-align: center;
+}
+
+.login-link a {
+  margin-left: 4px;
+  color: var(--pr-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  color: var(--pr-primary);
+  text-decoration: underline;
+}
+
+/* Footer */
+
+.register-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-top: 25px;
+  color: var(--pr-text-muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .register-page {
+    padding: 25px 15px;
+  }
+
+  .register-container {
+    padding: 28px 21px;
+  }
+
+  .register-heading h2 {
+    font-size: 21px;
+  }
+
+  .register-footer {
+    flex-direction: column;
+    gap: 5px;
+  }
+}

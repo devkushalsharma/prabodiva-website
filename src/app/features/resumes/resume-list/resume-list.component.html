@@ -1,0 +1,533 @@
+
+<div class="resume-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span>
+        CAREER WORKSPACE
+      </div>
+
+      <h1>Resume Studio</h1>
+
+      <p class="page-description">
+        Manage your professional story, explore previous versions
+        and keep your career documents organized.
+      </p>
+    </div>
+
+    <div class="header-summary">
+      <div class="summary-icon">
+        <i class="bi bi-file-earmark-person"></i>
+      </div>
+      <div>
+        <span class="summary-label">YOUR DOCUMENTS</span>
+        <h3>{{ totalResumeCount }}</h3>
+        <span class="summary-caption">Total resumes</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alerts -->
+  <div *ngIf="successMessage" class="alert-box success-alert">
+    <i class="bi bi-check-circle-fill"></i>
+    <span>{{ successMessage }}</span>
+    <button type="button" (click)="successMessage = ''">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert-box error-alert">
+    <i class="bi bi-exclamation-circle-fill"></i>
+    <span>{{ errorMessage }}</span>
+    <button type="button" (click)="errorMessage = ''">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <!-- Resume Overview -->
+  <div class="overview-grid" *ngIf="!loading">
+
+    <div class="overview-card">
+      <div class="overview-icon blue">
+        <i class="bi bi-files"></i>
+      </div>
+      <div>
+        <span>Total Documents</span>
+        <h3>{{ totalResumeCount }}</h3>
+      </div>
+    </div>
+
+    <div class="overview-card">
+      <div class="overview-icon green">
+        <i class="bi bi-patch-check"></i>
+      </div>
+      <div>
+        <span>Approved</span>
+        <h3>{{ approvedResumeCount }}</h3>
+      </div>
+    </div>
+
+    <div class="overview-card">
+      <div class="overview-icon gold">
+        <i class="bi bi-pencil-square"></i>
+      </div>
+      <div>
+        <span>Drafts</span>
+        <h3>{{ draftResumeCount }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="state-card">
+    <div class="loading-spinner"></div>
+    <h5>Preparing your Resume Studio</h5>
+    <p>Loading your professional documents...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && resumes.length === 0" class="empty-state">
+    <div class="empty-icon">
+      <i class="bi bi-file-earmark-plus"></i>
+    </div>
+
+    <h3>Your Resume Studio is Waiting</h3>
+
+    <p>
+      Your AI-generated resumes will appear here.
+      Create your first resume to get started.
+    </p>
+  </div>
+
+  <!-- Resume Documents -->
+  <section
+    *ngIf="!loading && resumes.length > 0"
+    class="documents-section">
+
+    <div class="section-header">
+      <div>
+        <div class="eyebrow">YOUR CAREER ASSETS</div>
+        <h2>My Documents</h2>
+        <p>All your tailored resumes in one place.</p>
+      </div>
+
+      <div class="document-count">
+        <i class="bi bi-folder2-open"></i>
+        {{ totalResumeCount }} Documents
+      </div>
+    </div>
+
+    <div class="resume-grid">
+
+      <article
+        class="resume-card"
+        *ngFor="let resume of resumes">
+
+        <div class="resume-card-top">
+
+          <div class="document-icon">
+            <i class="bi bi-file-earmark-text"></i>
+          </div>
+
+          <span
+            class="status-badge"
+            [class.approved]="resume.isApproved"
+            [class.draft]="!resume.isApproved">
+
+            <span class="status-dot"></span>
+            {{ resume.isApproved ? 'Approved' : 'Draft' }}
+
+          </span>
+
+        </div>
+
+        <div class="resume-card-body">
+
+          <div class="document-type">TAILORED RESUME</div>
+
+          <h3>
+            {{ resume.targetJobTitle || 'Untitled Resume' }}
+          </h3>
+
+          <p class="resume-description">
+            {{ resume.jobDescription || 'No job description available.' | slice:0:160 }}
+            <span *ngIf="(resume.jobDescription?.length ?? 0) > 160">...</span>
+          </p>
+
+          <div class="resume-metadata">
+
+            <div class="metadata-item">
+              <i class="bi bi-calendar3"></i>
+              <div>
+                <span>Created</span>
+                <strong>{{ resume.createdAt | date:'mediumDate' }}</strong>
+              </div>
+            </div>
+
+            <div class="metadata-item">
+              <i class="bi bi-clock-history"></i>
+              <div>
+                <span>Last Updated</span>
+                <strong>{{ resume.updatedAt | date:'mediumDate' }}</strong>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="resume-card-footer">
+          <button
+            type="button"
+            class="history-button"
+            (click)="loadVersions(resume)">
+
+            <span>
+              <i class="bi bi-clock-history"></i>
+              Version History
+            </span>
+
+            <i class="bi bi-arrow-right"></i>
+
+          </button>
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- Version History -->
+  <section *ngIf="selectedResume" class="history-section">
+
+    <div class="section-header history-header">
+
+      <div>
+        <div class="eyebrow">DOCUMENT MANAGEMENT</div>
+        <h2>Version History</h2>
+
+        <p>
+          Previous versions of
+          <strong>
+            {{ selectedResume.targetJobTitle || 'Untitled Resume' }}
+          </strong>
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="secondary-button"
+        (click)="closeHistory()">
+
+        <i class="bi bi-x-lg"></i>
+        Close History
+
+      </button>
+
+    </div>
+
+    <!-- Version Loading -->
+    <div *ngIf="loadingVersions" class="state-card compact-state">
+      <div class="loading-spinner"></div>
+      <p>Loading version history...</p>
+    </div>
+
+    <!-- No Versions -->
+    <div
+      *ngIf="!loadingVersions && versions.length === 0"
+      class="empty-version-state">
+
+      <div class="empty-icon small-empty-icon">
+        <i class="bi bi-clock-history"></i>
+      </div>
+
+      <h4>No Version History Found</h4>
+
+      <p>
+        Resume snapshots will appear here when versions
+        are created by the system.
+      </p>
+
+    </div>
+
+    <!-- Version Timeline -->
+    <div
+      *ngIf="!loadingVersions && versions.length > 0"
+      class="version-timeline">
+
+      <article
+        class="version-item"
+        *ngFor="let version of versions">
+
+        <div class="timeline-marker">
+          <span></span>
+        </div>
+
+        <div class="version-card">
+
+          <div class="version-information">
+
+            <div class="version-heading">
+
+              <span class="version-number">
+                VERSION {{ version.versionNumber }}
+              </span>
+
+              <span
+                *ngIf="version.isApproved"
+                class="approved-tag">
+
+                <i class="bi bi-patch-check-fill"></i>
+                Approved
+
+              </span>
+
+            </div>
+
+            <h4>
+              {{ version.changeDescription || 'Resume Update' }}
+            </h4>
+
+            <p class="version-date">
+              <i class="bi bi-calendar3"></i>
+              {{ version.createdAt | date:'medium' }}
+            </p>
+
+          </div>
+
+          <div class="version-actions">
+
+            <button
+              type="button"
+              class="preview-button"
+              (click)="previewVersion(version)">
+
+              <i class="bi bi-eye"></i>
+              Preview
+
+            </button>
+
+            <button
+              type="button"
+              class="restore-button"
+              [disabled]="selectedResume.isApproved || restoring"
+              (click)="restoreVersion(version)">
+
+              <span
+                *ngIf="restoring"
+                class="spinner-border spinner-border-sm">
+              </span>
+
+              <i
+                *ngIf="!restoring"
+                class="bi bi-arrow-counterclockwise">
+              </i>
+
+              {{ restoring ? 'Restoring...' : 'Restore' }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- Resume Preview -->
+  <section
+    *ngIf="selectedVersion && previewData"
+    class="preview-section">
+
+    <div class="preview-toolbar">
+
+      <div>
+        <div class="eyebrow">DOCUMENT PREVIEW</div>
+
+        <h2>
+          {{ previewData.candidateName || 'Candidate Resume' }}
+        </h2>
+
+        <p>
+          Version {{ selectedVersion.versionNumber }}
+          <span class="toolbar-separator">·</span>
+          {{ selectedVersion.targetJobTitle }}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="secondary-button"
+        (click)="closePreview()">
+
+        <i class="bi bi-x-lg"></i>
+        Close Preview
+
+      </button>
+
+    </div>
+
+    <div class="resume-paper">
+
+      <!-- Contact -->
+      <div class="paper-contact">
+
+        <h1>{{ previewData.candidateName }}</h1>
+
+        <p>
+
+          <span *ngIf="previewData.email">
+            <i class="bi bi-envelope"></i>
+            {{ previewData.email }}
+          </span>
+
+          <span *ngIf="previewData.phone">
+            <i class="bi bi-telephone"></i>
+            {{ previewData.phone }}
+          </span>
+
+          <span *ngIf="previewData.location">
+            <i class="bi bi-geo-alt"></i>
+            {{ previewData.location }}
+          </span>
+
+        </p>
+
+        <p class="paper-links">
+
+          <span *ngIf="previewData.linkedIn">
+            {{ previewData.linkedIn }}
+          </span>
+
+          <span *ngIf="previewData.gitHub">
+            | {{ previewData.gitHub }}
+          </span>
+
+        </p>
+
+      </div>
+
+      <!-- Professional Summary -->
+      <div
+        class="paper-section"
+        *ngIf="previewData.professionalSummary">
+
+        <h3>PROFESSIONAL SUMMARY</h3>
+        <p>{{ previewData.professionalSummary }}</p>
+
+      </div>
+
+      <!-- Skills -->
+      <div
+        class="paper-section"
+        *ngIf="previewData.skills?.length">
+
+        <h3>TECHNICAL SKILLS</h3>
+
+        <div
+          *ngFor="let category of previewData.skills"
+          class="paper-skill-row">
+
+          <strong>{{ category.category }}:</strong>
+          <span>{{ category.technologies?.join(', ') }}</span>
+
+        </div>
+
+      </div>
+
+      <!-- Experience -->
+      <div
+        class="paper-section"
+        *ngIf="previewData.experiences?.length">
+
+        <h3>PROFESSIONAL EXPERIENCE</h3>
+
+        <div
+          *ngFor="let experience of previewData.experiences"
+          class="paper-entry">
+
+          <strong>{{ experience.jobTitle }}</strong>
+          <span class="paper-company">{{ experience.company }}</span>
+          <p>{{ experience.description }}</p>
+
+        </div>
+
+      </div>
+
+      <!-- Projects -->
+      <div
+        class="paper-section"
+        *ngIf="previewData.projects?.length">
+
+        <h3>PROJECTS</h3>
+
+        <div
+          *ngFor="let project of previewData.projects"
+          class="paper-entry">
+
+          <strong>{{ project.projectName }}</strong>
+          <p>{{ project.description }}</p>
+
+        </div>
+
+      </div>
+
+      <!-- Education -->
+      <div
+        class="paper-section"
+        *ngIf="previewData.education?.length">
+
+        <h3>EDUCATION</h3>
+
+        <ul>
+          <li *ngFor="let education of previewData.education">
+            {{ education }}
+          </li>
+        </ul>
+
+      </div>
+
+      <!-- Certifications -->
+      <div
+        class="paper-section"
+        *ngIf="previewData.certifications?.length">
+
+        <h3>CERTIFICATIONS</h3>
+
+        <ul>
+          <li *ngFor="let certification of previewData.certifications">
+            {{ certification }}
+          </li>
+        </ul>
+
+      </div>
+
+      <!-- ATS Keywords -->
+      <div
+        class="paper-section"
+        *ngIf="previewData.atsKeywords?.length">
+
+        <h3>ATS KEYWORDS</h3>
+
+        <div class="keyword-list">
+
+          <span *ngFor="let keyword of previewData.atsKeywords">
+            {{ keyword }}
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

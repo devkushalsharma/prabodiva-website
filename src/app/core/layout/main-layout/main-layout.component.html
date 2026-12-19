@@ -1,0 +1,237 @@
+
+<div
+  class="app-wrapper"
+  [class.sidebar-collapsed]="sidebarCollapsed"
+  [class.mobile-sidebar-open]="sidebarOpen">
+
+  <!-- Mobile Overlay -->
+  <div
+    class="sidebar-overlay"
+    *ngIf="isMobile && sidebarOpen"
+    (click)="closeSidebar()">
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <!-- Brand -->
+    <div class="sidebar-brand">
+      <a
+        routerLink="/dashboard"
+        class="brand-link"
+        (click)="closeSidebar()">
+
+        <div class="brand-symbol">
+          <i class="bi bi-brightness-high-fill"></i>
+        </div>
+
+        <div class="brand-content">
+          <span class="brand-name">PRABODIVA</span>
+          <span class="brand-tagline">Awaken What's Possible.</span>
+        </div>
+
+      </a>
+    </div>
+
+    <!-- Navigation -->
+    <div class="sidebar-navigation">
+
+      <div class="nav-section-label">WORKSPACE</div>
+
+      <nav class="nav-list">
+
+        <!-- Overview -->
+        <a
+          routerLink="/dashboard"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-item"
+          (click)="closeSidebar()"
+          title="Overview">
+
+          <i class="bi bi-grid-1x2"></i>
+          <span>Overview</span>
+
+        </a>
+
+        <!-- Resume Studio -->
+        <a
+          routerLink="/resumes"
+          routerLinkActive="active"
+          class="nav-item"
+          (click)="closeSidebar()"
+          title="Resume Studio">
+
+          <i class="bi bi-file-earmark-person"></i>
+          <span>Resume Studio</span>
+
+        </a>
+
+        <!-- Discover Jobs -->
+        <a
+          routerLink="/discover-jobs"
+          routerLinkActive="active"
+          class="nav-item"
+          (click)="closeSidebar()"
+          title="Discover Jobs">
+
+          <i class="bi bi-search"></i>
+          <span>Discover Jobs</span>
+
+        </a>
+
+        <!-- Saved Jobs -->
+        <a
+          routerLink="/saved-jobs"
+          routerLinkActive="active"
+          class="nav-item"
+          (click)="closeSidebar()"
+          title="Saved Jobs">
+
+          <i class="bi bi-bookmark-star"></i>
+          <span>Saved Jobs</span>
+
+        </a>
+
+        <!-- AI Job Matches -->
+        <a
+          routerLink="/job-matches"
+          routerLinkActive="active"
+          class="nav-item"
+          (click)="closeSidebar()"
+          title="AI Job Matches">
+
+          <i class="bi bi-stars"></i>
+          <span>AI Job Matches</span>
+
+        </a>
+
+        <!-- My Applications -->
+        <a
+          routerLink="/jobs"
+          routerLinkActive="active"
+          class="nav-item"
+          (click)="closeSidebar()"
+          title="My Applications">
+
+          <i class="bi bi-briefcase"></i>
+          <span>My Applications</span>
+
+        </a>
+
+        <!-- AI Resume Analysis -->
+        <a
+          routerLink="/ats-analysis"
+          routerLinkActive="active"
+          class="nav-item"
+          (click)="closeSidebar()"
+          title="AI Resume Analysis">
+
+          <i class="bi bi-graph-up-arrow"></i>
+          <span>AI Resume Analysis</span>
+
+        </a>
+
+      </nav>
+
+    </div>
+
+    <!-- Career Intelligence -->
+    <div class="sidebar-promo">
+
+      <div class="promo-icon">
+        <i class="bi bi-lightbulb"></i>
+      </div>
+
+      <div class="promo-content">
+        <span class="promo-title">CAREER INTELLIGENCE</span>
+        <p>Unlock your potential.</p>
+      </div>
+
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+
+      <div class="sidebar-footer-divider"></div>
+
+      <div class="account-info">
+
+        <div class="account-avatar">
+          <i class="bi bi-person-fill"></i>
+        </div>
+
+        <div class="account-details">
+          <span class="account-name">My Workspace</span>
+          <span class="account-role">Personal Account</span>
+        </div>
+
+        <button
+          type="button"
+          class="logout-button"
+          (click)="logout()"
+          title="Logout">
+
+          <i class="bi bi-box-arrow-right"></i>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+
+      <div class="topbar-left">
+
+        <button
+          type="button"
+          class="sidebar-toggle"
+          (click)="toggleSidebar()"
+          [attr.aria-label]="isMobile
+            ? (sidebarOpen ? 'Close sidebar' : 'Open sidebar')
+            : (sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar')"
+          title="Toggle sidebar">
+
+          <i [class]="toggleArrowIcon"></i>
+
+        </button>
+
+        <div class="page-heading">
+          <h1>{{ pageTitle }}</h1>
+          <p>{{ pageDescription }}</p>
+        </div>
+
+      </div>
+
+      <div class="topbar-right">
+
+        <div class="workspace-status">
+          <span class="status-indicator"></span>
+          <span>AI Workspace</span>
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- Router Content -->
+    <section class="content-area">
+      <router-outlet></router-outlet>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <span>© {{ currentYear }} PRABODIVA. All rights reserved.</span>
+      <span>Awaken What's Possible.</span>
+    </footer>
+
+  </main>
+
+</div>

@@ -1,0 +1,251 @@
+
+<div class="register-page">
+
+  <div class="register-brand">
+    <div class="brand-icon">
+      <i class="bi bi-brightness-high-fill"></i>
+    </div>
+
+    <div class="brand-content">
+      <span class="brand-name">PRABODIVA</span>
+      <span class="brand-tagline">Awaken What's Possible.</span>
+    </div>
+  </div>
+
+  <div class="register-container">
+
+    <div class="register-heading">
+      <div class="welcome-icon">
+        <i class="bi bi-person-plus"></i>
+      </div>
+
+      <span class="section-label">GET STARTED</span>
+
+      <h2>Create your account</h2>
+
+      <p>
+        Begin your smarter career journey with PRABODIVA.
+      </p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+
+      <!-- Full Name -->
+      <div class="mb-3">
+        <label for="fullName" class="form-label">
+          Full Name
+        </label>
+
+        <div class="input-wrapper">
+          <i class="bi bi-person"></i>
+
+          <input
+            id="fullName"
+            type="text"
+            class="form-control"
+            formControlName="fullName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            maxlength="100"
+            [class.is-invalid]="
+              registerForm.get('fullName')?.touched &&
+              registerForm.get('fullName')?.invalid
+            ">
+        </div>
+
+        <small
+          class="field-error"
+          *ngIf="registerForm.get('fullName')?.touched &&
+                 registerForm.get('fullName')?.hasError('required')">
+          Full name is required.
+        </small>
+
+        <small
+          class="field-error"
+          *ngIf="registerForm.get('fullName')?.touched &&
+                 registerForm.get('fullName')?.hasError('minlength')">
+          Full name must contain at least 3 characters.
+        </small>
+
+        <small
+          class="field-error"
+          *ngIf="registerForm.get('fullName')?.touched &&
+                 registerForm.get('fullName')?.hasError('maxlength')">
+          Full name cannot exceed 100 characters.
+        </small>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label">
+          Email Address
+        </label>
+
+        <div class="input-wrapper">
+          <i class="bi bi-envelope"></i>
+
+          <input
+            id="email"
+            type="email"
+            class="form-control"
+            formControlName="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            maxlength="254"
+            [class.is-invalid]="
+              registerForm.get('email')?.touched &&
+              registerForm.get('email')?.invalid
+            ">
+        </div>
+
+        <small
+          class="field-error"
+          *ngIf="registerForm.get('email')?.touched &&
+                 registerForm.get('email')?.hasError('required')">
+          Email address is required.
+        </small>
+
+        <small
+          class="field-error"
+          *ngIf="registerForm.get('email')?.touched &&
+                 registerForm.get('email')?.hasError('email')">
+          Please enter a valid email address.
+        </small>
+
+        <small
+          class="field-error"
+          *ngIf="registerForm.get('email')?.touched &&
+                 registerForm.get('email')?.hasError('maxlength')">
+          Email cannot exceed 254 characters.
+        </small>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label for="password" class="form-label">
+          Password
+        </label>
+
+        <div class="input-wrapper">
+          <i class="bi bi-lock"></i>
+
+          <input
+            id="password"
+            type="password"
+            class="form-control"
+            formControlName="password"
+            placeholder="Create a password"
+            autocomplete="new-password"
+            [class.is-invalid]="
+              registerForm.get('password')?.touched &&
+              registerForm.get('password')?.invalid
+            ">
+        </div>
+
+        <small
+          class="field-error"
+          *ngIf="registerForm.get('password')?.touched &&
+                 registerForm.get('password')?.hasError('required')">
+          Password is required.
+        </small>
+
+        <small
+          class="field-error"
+          *ngIf="registerForm.get('password')?.touched &&
+                 registerForm.get('password')?.hasError('minlength')">
+          Password must contain at least 8 characters.
+        </small>
+
+        <small
+          class="field-error"
+          *ngIf="registerForm.get('password')?.touched &&
+                 registerForm.get('password')?.hasError('pattern')">
+          Password must include uppercase, lowercase, a number and a special character.
+        </small>
+
+        <small class="field-hint">
+          <i class="bi bi-info-circle me-1"></i>
+          Use at least 8 characters with uppercase, lowercase, number and special character.
+        </small>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-4">
+        <label for="confirmPassword" class="form-label">
+          Confirm Password
+        </label>
+
+        <div class="input-wrapper">
+          <i class="bi bi-shield-lock"></i>
+
+          <input
+            id="confirmPassword"
+            type="password"
+            class="form-control"
+            formControlName="confirmPassword"
+            placeholder="Confirm your password"
+            autocomplete="new-password"
+            [class.is-invalid]="
+              registerForm.get('confirmPassword')?.touched &&
+              (
+                registerForm.get('confirmPassword')?.invalid ||
+                registerForm.hasError('passwordMismatch')
+              )
+            ">
+        </div>
+
+        <small
+          class="field-error"
+          *ngIf="registerForm.get('confirmPassword')?.touched &&
+                 registerForm.get('confirmPassword')?.hasError('required')">
+          Please confirm your password.
+        </small>
+
+        <small
+          class="field-error"
+          *ngIf="registerForm.get('confirmPassword')?.touched &&
+                 !registerForm.get('confirmPassword')?.hasError('required') &&
+                 registerForm.hasError('passwordMismatch')">
+          Passwords do not match.
+        </small>
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="btn btn-primary w-100 register-btn"
+        [disabled]="loading">
+
+        <ng-container *ngIf="!loading">
+          <span>Create Account</span>
+          <i class="bi bi-arrow-right"></i>
+        </ng-container>
+
+        <ng-container *ngIf="loading">
+          <span
+            class="spinner-border spinner-border-sm me-2"
+            role="status">
+          </span>
+
+          Creating Account...
+        </ng-container>
+      </button>
+
+    </form>
+
+    <div class="login-link">
+      Already have an account?
+
+      <a routerLink="/login">
+        Sign in
+      </a>
+    </div>
+
+  </div>
+
+  <div class="register-footer">
+    <span>© {{ currentYear }} PRABODIVA. All rights reserved.</span>
+    <span>Awaken What's Possible.</span>
+  </div>
+
+</div>
